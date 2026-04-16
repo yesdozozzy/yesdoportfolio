@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>조예도 | 병원 AI 마케팅</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0A0E14;
+  --bg2:#0F1520;
+  --bg3:#141D2B;
+  --card:#111827;
+  --card2:#162032;
+  --teal:#00C9B1;
+  --teal2:#00A896;
+  --teal3:rgba(0,201,177,0.08);
+  --white:#F0F4F8;
+  --gray:#7A8FA6;
+  --gray2:#4A5D70;
+  --gold:#E8A444;
+  --red:#FF6B6B;
+  --border:rgba(0,201,177,0.12);
+  --border2:rgba(240,244,248,0.06);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Noto Sans KR',sans-serif;
+  font-weight:400;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* 전체 섹션 공통 max-width */
+section:not(.hero){
+  max-width:1400px;
+  margin:0 auto;
+  width:100%;
+}
+
+/* 배경 노이즈 패턴 */
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:radial-gradient(rgba(0,201,177,0.03) 1px, transparent 1px);
+  background-size:32px 32px;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ── NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0 80px;height:64px;
+  background:rgba(10,14,20,0.92);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border2);
+}
+.nav-logo{
+  font-size:15px;font-weight:700;letter-spacing:3px;
+  color:var(--teal);text-transform:uppercase;
+}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{
+  color:var(--gray);font-size:12px;font-weight:500;
+  letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--white)}
+
+/* ── HERO */
+.hero{
+  position:relative;min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 420px;
+  align-items:center;
+  gap:60px;
+  padding:100px 80px 80px;
+  max-width:1400px;
+  margin:0 auto;
+  overflow:hidden;
+  z-index:1;
+}
+
+/* 히어로 배경 — 큰 원 */
+.hero-orb{
+  position:fixed;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle at center,
+    rgba(0,201,177,0.05) 0%,
+    rgba(0,201,177,0.02) 40%,
+    transparent 70%);
+  right:-100px;top:50%;transform:translateY(-50%);
+  pointer-events:none;
+  z-index:0;
+}
+.hero-orb2{
+  position:absolute;
+  width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle, rgba(0,201,177,0.03),transparent 70%);
+  left:35%;top:15%;
+  pointer-events:none;
+  animation:float 8s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-16px)}
+}
+
+.hero-left{
+  position:relative;z-index:2;
+}
+
+/* 타이핑 커서 효과 태그 */
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  margin-bottom:28px;
+  font-size:12px;font-weight:500;letter-spacing:2px;
+  color:var(--teal);text-transform:uppercase;
+}
+.eyebrow-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--teal);
+  animation:pulse2 2s ease infinite;
+}
+@keyframes pulse2{
+  0%,100%{box-shadow:0 0 0 0 rgba(0,201,177,0.6)}
+  50%{box-shadow:0 0 0 8px rgba(0,201,177,0)}
+}
+
+/* 메인 타이틀 */
+.hero-title{
+  font-size:clamp(44px,5vw,72px);
+  font-weight:900;
+  line-height:1.05;
+  letter-spacing:-2px;
+  margin-bottom:24px;
+  color:var(--white);
+}
+.hero-title .accent{
+  color:var(--teal);
+}
+.hero-title .block{display:block}
+
+.hero-desc{
+  font-size:16px;font-weight:300;
+  color:var(--gray);line-height:1.9;
+  margin-bottom:40px;letter-spacing:0.3px;
+  max-width:520px;
+}
+.hero-desc strong{color:var(--white);font-weight:500}
+
+/* CTA 버튼 */
+.hero-cta{display:flex;gap:12px;margin-bottom:64px}
+.btn-main{
+  background:var(--teal);color:#0A0E14;
+  padding:13px 28px;border-radius:6px;
+  font-size:13px;font-weight:700;letter-spacing:0.5px;
+  text-decoration:none;transition:all 0.25s;
+  border:none;cursor:pointer;
+}
+.btn-main:hover{background:#00E5CF;transform:translateY(-1px)}
+.btn-ghost{
+  border:1px solid var(--border);color:var(--gray);
+  padding:13px 28px;border-radius:6px;
+  font-size:13px;font-weight:500;letter-spacing:0.5px;
+  text-decoration:none;transition:all 0.25s;
+}
+.btn-ghost:hover{border-color:var(--teal);color:var(--white)}
+
+/* 스탯 바 */
+.hero-stats{
+  display:flex;gap:0;
+  border:1px solid var(--border2);
+  border-radius:10px;overflow:hidden;
+}
+.stat{
+  flex:1;padding:20px 24px;
+  border-right:1px solid var(--border2);
+  transition:background 0.3s;
+}
+.stat:last-child{border-right:none}
+.stat:hover{background:rgba(0,201,177,0.04)}
+.stat-n{
+  font-size:28px;font-weight:900;
+  color:var(--teal);letter-spacing:-1px;
+  line-height:1;margin-bottom:5px;
+}
+.stat-l{font-size:11px;color:var(--gray);letter-spacing:0.5px;line-height:1.4}
+
+/* 우측 파이프라인 카드 */
+.hero-right{
+  position:relative;z-index:2;
+  width:100%;
+}
+.pipeline-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;
+}
+.pipeline-header{
+  padding:14px 18px;
+  background:var(--card2);
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:8px;
+  font-size:12px;color:var(--gray);letter-spacing:1px;
+}
+.pipeline-header::before{
+  content:'';display:block;
+  width:8px;height:8px;border-radius:50%;
+  background:var(--teal);
+  animation:pulse2 1.5s ease infinite;
+}
+.pipe-steps{padding:16px}
+.pipe-step{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:10px 12px;border-radius:8px;
+  margin-bottom:6px;
+  opacity:0.3;transition:all 0.5s;
+  background:rgba(0,201,177,0.0);
+}
+.pipe-step.active{
+  opacity:1;
+  background:rgba(0,201,177,0.07);
+  border:1px solid rgba(0,201,177,0.15);
+}
+.pipe-step.done{opacity:0.7}
+.step-icon-sm{
+  width:28px;height:28px;border-radius:6px;
+  background:rgba(0,201,177,0.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;flex-shrink:0;
+}
+.step-text-sm{flex:1}
+.step-title-sm{font-size:12px;font-weight:700;color:var(--white);margin-bottom:2px}
+.step-sub-sm{font-size:11px;color:var(--gray);line-height:1.4}
+.step-status{
+  font-size:10px;padding:2px 8px;border-radius:100px;
+  white-space:nowrap;flex-shrink:0;margin-top:2px;
+}
+.status-done{background:rgba(0,201,177,0.15);color:var(--teal)}
+.status-running{
+  background:rgba(0,201,177,0.08);color:var(--teal);
+  animation:blink 1s ease infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.4}}
+.status-wait{background:rgba(122,143,166,0.1);color:var(--gray)}
+
+/* ── SECTION 공통 */
+section{
+  position:relative;z-index:1;
+  padding:100px 80px;
+}
+.sec-label{
+  font-size:11px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--teal);margin-bottom:14px;
+}
+.sec-title{
+  font-size:clamp(32px,3.5vw,48px);
+  font-weight:900;letter-spacing:-1px;
+  color:var(--white);margin-bottom:14px;line-height:1.15;
+}
+.sec-desc{
+  font-size:15px;color:var(--gray);
+  max-width:520px;line-height:1.9;margin-bottom:56px;
+  font-weight:300;
+}
+
+/* ── PROBLEM / SOLUTION */
+.ps-wrap{
+  display:grid;grid-template-columns:1fr 40px 1fr;
+  gap:0;max-width:1040px;align-items:start;
+}
+.ps-col{
+  background:var(--card);border-radius:14px;
+  border:1px solid var(--border2);overflow:hidden;
+}
+.ps-col.sol{border-color:var(--border)}
+.ps-head{
+  padding:18px 24px;
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:10px;
+}
+.ps-head-label{font-size:12px;font-weight:700;letter-spacing:1.5px}
+.ps-head.bad .ps-head-label{color:#FF6B6B}
+.ps-head.good .ps-head-label{color:var(--teal)}
+.ps-body{padding:8px 0}
+.ps-row{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:12px 24px;
+  border-bottom:1px solid var(--border2);
+  font-size:13px;color:var(--gray);line-height:1.6;
+}
+.ps-row:last-child{border-bottom:none}
+.ps-row .ico{font-size:14px;flex-shrink:0;margin-top:1px}
+.ps-arrow-col{
+  display:flex;align-items:center;
+  justify-content:center;padding-top:60px;
+}
+.ps-arrow{
+  width:32px;height:32px;border-radius:50%;
+  background:rgba(0,201,177,0.1);
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--teal);font-size:14px;
+}
+
+/* ── PROJECTS */
+.proj-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:20px;max-width:1100px;
+}
+.proj-card{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:14px;padding:36px;
+  transition:all 0.35s;position:relative;overflow:hidden;
+}
+.proj-card::after{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--teal),transparent);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 0.35s;
+}
+.proj-card:hover::after{transform:scaleX(1)}
+.proj-card:hover{
+  border-color:var(--border);
+  transform:translateY(-3px);
+}
+.proj-card.span2{grid-column:span 2}
+.proj-num{
+  font-size:42px;font-weight:900;
+  color:rgba(0,201,177,0.12);
+  line-height:1;margin-bottom:18px;
+  letter-spacing:-2px;
+}
+.proj-tag{
+  display:inline-block;
+  background:rgba(0,201,177,0.08);
+  border:1px solid rgba(0,201,177,0.18);
+  color:var(--teal);font-size:11px;font-weight:700;
+  padding:3px 12px;border-radius:100px;
+  letter-spacing:1.5px;text-transform:uppercase;
+  margin-bottom:14px;
+}
+.proj-title{
+  font-size:20px;font-weight:700;
+  color:var(--white);margin-bottom:10px;line-height:1.3;
+  letter-spacing:-0.3px;
+}
+.proj-desc{
+  font-size:13px;color:var(--gray);
+  line-height:1.8;margin-bottom:22px;font-weight:300;
+}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  background:rgba(240,244,248,0.05);
+  border:1px solid var(--border2);
+  color:var(--gray);font-size:11px;
+  padding:3px 10px;border-radius:5px;
+}
+
+/* featured 카드 — 2컬럼 내부 */
+.proj-card.span2{
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;
+  background:linear-gradient(135deg,var(--card),rgba(0,201,177,0.03));
+  border-color:var(--border);
+}
+.proj-card.span2::after{transform:scaleX(1)}
+
+/* flow 다이어그램 */
+.flow-diag{display:flex;flex-direction:column;gap:6px;justify-content:center}
+.flow-node{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;border-radius:8px;
+  background:rgba(0,201,177,0.05);
+  border:1px solid rgba(0,201,177,0.12);
+  font-size:12px;color:var(--white);
+  transition:all 0.25s;cursor:default;
+}
+.flow-node:hover{
+  background:rgba(0,201,177,0.1);
+  border-color:rgba(0,201,177,0.25);
+  transform:translateX(3px);
+}
+.flow-node-ico{
+  width:30px;height:30px;border-radius:7px;
+  background:rgba(0,201,177,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0;
+}
+.flow-node-body{flex:1}
+.flow-node-title{font-size:12px;font-weight:700;color:var(--white)}
+.flow-node-sub{font-size:10px;color:var(--gray)}
+.flow-conn{
+  text-align:center;color:var(--teal);
+  font-size:12px;opacity:0.4;
+  margin:0 14px;
+}
+.flow-node.highlight{
+  background:rgba(0,201,177,0.12);
+  border-color:rgba(0,201,177,0.3);
+}
+
+/* ── MEDIFLOW 섹션 */
+.mediflow-bg{
+  background:linear-gradient(180deg,transparent,rgba(0,201,177,0.02),transparent);
+  border-top:1px solid var(--border2);
+  border-bottom:1px solid var(--border2);
+}
+
+/* 에이전트 애니메이션 영역 */
+.agent-theater{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;
+  max-width:1100px;
+}
+.theater-bar{
+  background:var(--card2);
+  border-bottom:1px solid var(--border2);
+  padding:12px 18px;
+  display:flex;align-items:center;gap:8px;
+}
+.t-dot{
+  width:10px;height:10px;border-radius:50%;
+}
+.t-dot.r{background:#FF5F56}
+.t-dot.y{background:#FFBD2E}
+.t-dot.g{background:#27C93F}
+.theater-bar-title{
+  font-size:12px;color:var(--gray);
+  margin-left:6px;letter-spacing:1px;
+}
+.theater-body{
+  display:grid;grid-template-columns:220px 1fr;
+  min-height:520px;
+}
+.theater-sidebar{
+  border-right:1px solid var(--border2);
+  padding:20px 0;
+}
+.sidebar-label{
+  font-size:10px;color:var(--gray);
+  letter-spacing:2px;text-transform:uppercase;
+  padding:0 18px;margin-bottom:12px;
+}
+.agent-tab{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 18px;cursor:pointer;
+  transition:all 0.2s;border-left:2px solid transparent;
+  font-size:12px;color:var(--gray);
+}
+.agent-tab:hover{background:rgba(0,201,177,0.04);color:var(--white)}
+.agent-tab.active{
+  background:rgba(0,201,177,0.06);
+  border-left-color:var(--teal);
+  color:var(--white);
+}
+.agent-tab-ico{font-size:15px;flex-shrink:0}
+.agent-tab-info{flex:1}
+.agent-tab-name{font-size:12px;font-weight:700;color:inherit}
+.agent-tab-sub{font-size:10px;color:var(--gray);margin-top:1px}
+
+/* 메인 에이전트 실행 화면 */
+.theater-main{padding:28px 32px;position:relative}
+.agent-panel{display:none}
+.agent-panel.active{display:block}
+
+/* 터미널 스타일 로그 */
+.terminal{
+  background:#080C12;border:1px solid var(--border2);
+  border-radius:10px;padding:18px;
+  font-family:'Courier New',monospace;
+  font-size:12px;line-height:1.9;
+  margin-bottom:20px;
+  max-height:240px;overflow-y:auto;
+}
+.log-line{display:flex;gap:10px;margin-bottom:2px}
+.log-time{color:var(--gray2);flex-shrink:0}
+.log-agent{color:var(--teal);font-weight:700;flex-shrink:0}
+.log-action{color:var(--gold)}
+.log-result{color:#7EC8A0}
+.log-error{color:var(--red)}
+.log-info{color:var(--gray)}
+.log-cursor{
+  display:inline-block;width:8px;height:14px;
+  background:var(--teal);margin-left:2px;
+  animation:cursor-blink 1s step-end infinite;
+  vertical-align:middle;
+}
+@keyframes cursor-blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* 스킬 카드 */
+.skill-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+  margin-bottom:20px;
+}
+.skill-card{
+  background:var(--card2);border:1px solid var(--border2);
+  border-radius:8px;padding:12px;
+  transition:border-color 0.2s;
+}
+.skill-card:hover{border-color:var(--border)}
+.skill-card-name{
+  font-size:11px;font-weight:700;color:var(--white);
+  margin-bottom:4px;letter-spacing:0.5px;
+}
+.skill-card-desc{font-size:10px;color:var(--gray);line-height:1.5}
+.skill-card-status{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:9px;color:var(--teal);
+  margin-top:6px;
+  letter-spacing:1px;text-transform:uppercase;
+}
+
+/* 결과 카드 */
+.result-card{
+  background:rgba(0,201,177,0.05);
+  border:1px solid rgba(0,201,177,0.15);
+  border-radius:10px;padding:16px;
+}
+.result-label{
+  font-size:10px;font-weight:700;
+  color:var(--teal);letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:10px;
+}
+.result-stat-row{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.r-stat{
+  background:rgba(0,201,177,0.08);
+  border-radius:7px;padding:10px;text-align:center;
+}
+.r-stat-n{
+  font-size:20px;font-weight:900;
+  color:var(--teal);letter-spacing:-0.5px;
+}
+.r-stat-l{font-size:10px;color:var(--gray);margin-top:2px}
+
+/* SEO/GEO */
+.seo-row{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:18px;max-width:1040px;margin-bottom:28px;
+}
+.seo-card{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:12px;padding:28px;transition:all 0.3s;
+}
+.seo-card:hover{
+  border-color:var(--border);transform:translateY(-2px);
+}
+.seo-ico{font-size:28px;margin-bottom:14px}
+.seo-badge{
+  display:inline-block;font-size:10px;font-weight:700;
+  padding:2px 10px;border-radius:100px;
+  letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;
+}
+.badge-now{
+  background:rgba(0,201,177,0.1);
+  border:1px solid rgba(0,201,177,0.25);color:var(--teal);
+}
+.badge-next{
+  background:rgba(232,164,68,0.1);
+  border:1px solid rgba(232,164,68,0.25);color:var(--gold);
+}
+.seo-title{
+  font-size:15px;font-weight:700;
+  color:var(--white);margin-bottom:8px;
+}
+.seo-desc{font-size:12px;color:var(--gray);line-height:1.8;font-weight:300}
+
+.geo-highlight{
+  background:var(--card2);
+  border:1px solid rgba(232,164,68,0.2);
+  border-left:3px solid var(--gold);
+  border-radius:10px;padding:20px 24px;
+  max-width:1040px;
+  display:flex;gap:16px;align-items:flex-start;
+}
+.geo-ico{font-size:24px;flex-shrink:0;margin-top:2px}
+.geo-q{font-size:14px;font-weight:700;color:var(--white);margin-bottom:6px}
+.geo-a{font-size:13px;color:var(--gray);line-height:1.7;font-weight:300}
+
+/* STRENGTH */
+.str-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:18px;max-width:1040px;
+}
+.str-card{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:12px;padding:28px;transition:all 0.3s;
+}
+.str-card:hover{
+  border-color:var(--border);transform:translateY(-3px);
+  box-shadow:0 12px 40px rgba(0,0,0,0.3);
+}
+.str-num{
+  font-size:48px;font-weight:900;
+  color:rgba(0,201,177,0.1);
+  letter-spacing:-3px;line-height:1;margin-bottom:16px;
+}
+.str-title{
+  font-size:14px;font-weight:700;
+  color:var(--white);margin-bottom:8px;
+}
+.str-desc{font-size:12px;color:var(--gray);line-height:1.8;font-weight:300}
+
+/* CLOSING */
+.closing{
+  text-align:center;padding:120px 64px;
+  position:relative;overflow:hidden;z-index:1;
+}
+.closing-orb{
+  position:absolute;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,201,177,0.05),transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.closing-q{
+  font-size:clamp(22px,3vw,36px);
+  font-weight:900;letter-spacing:-0.5px;
+  color:var(--white);line-height:1.5;
+  max-width:700px;margin:0 auto 20px;
+  position:relative;
+}
+.closing-q span{color:var(--teal)}
+.closing-sub{
+  font-size:14px;color:var(--gray);
+  margin-bottom:44px;font-weight:300;
+  position:relative;
+}
+.contact-row{
+  display:flex;gap:28px;justify-content:center;
+  flex-wrap:wrap;position:relative;
+}
+.contact-a{
+  display:flex;align-items:center;gap:8px;
+  color:var(--gray);font-size:13px;
+  text-decoration:none;
+  transition:color 0.2s;padding:8px 16px;
+  border:1px solid var(--border2);border-radius:8px;
+}
+.contact-a:hover{color:var(--teal);border-color:var(--border)}
+
+/* REVEAL */
+.r{opacity:0;transform:translateY(24px);transition:opacity 0.7s,transform 0.7s}
+.r.v{opacity:1;transform:none}
+.d1{transition-delay:0.1s}.d2{transition-delay:0.2s}
+.d3{transition-delay:0.3s}.d4{transition-delay:0.4s}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">JO · YE · DO</div>
+  <ul class="nav-links">
+    <li><a href="#problem">문제</a></li>
+    <li><a href="#projects">프로젝트</a></li>
+    <li><a href="#mediflow">메디플로우</a></li>
+    <li><a href="#seo">SEO/GEO</a></li>
+    <li><a href="#closing">연락</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb"></div>
+  <div class="hero-orb2"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-dot"></div>
+      병원 AI 마케팅 전문가
+    </div>
+    <h1 class="hero-title">
+      <span class="block">병원을</span>
+      <span class="block accent">이해하는</span>
+      <span class="block">AI 실무자</span>
+    </h1>
+    <p class="hero-desc">
+      저는 <strong>콘텐츠를 만드는 디자이너</strong>,<br>
+      <strong>병원 마케팅을 분석하는 전략가</strong>,<br>
+      그리고 <strong>AI 시스템을 직접 구축하는 개발자</strong>입니다.
+    </p>
+    <div class="hero-cta">
+      <a href="#mediflow" class="btn-main">메디플로우 보기</a>
+      <a href="#closing" class="btn-ghost">연락하기</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-n">3+</div>
+        <div class="stat-l">병원 AX<br>프로젝트</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">10+</div>
+        <div class="stat-l">브랜드<br>납품 실적</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">5종</div>
+        <div class="stat-l">AI 툴<br>실무 적용</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">GEO</div>
+        <div class="stat-l">AI 검색<br>최적화</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 히어로 우측 — 파이프라인 라이브 프리뷰 -->
+  <div class="hero-right">
+    <div class="pipeline-card">
+      <div class="pipeline-header">메디플로우 에이전트 실행 중</div>
+      <div class="pipe-steps" id="heroSteps">
+        <div class="pipe-step" data-idx="0">
+          <div class="step-icon-sm">🔍</div>
+          <div class="step-text-sm">
+            <div class="step-title-sm">리뷰 수집 에이전트</div>
+            <div class="step-sub-sm">네이버 플레이스 전체 리뷰 크롤링</div>
+          </div>
+          <div class="step-status status-wait">대기</div>
+        </div>
+        <div class="pipe-step" data-idx="1">
+          <div class="step-icon-sm">🤖</div>
+          <div class="step-text-sm">
+            <div class="step-title-sm">분석 AI 에이전트</div>
+            <div class="step-sub-sm">키워드 분류 · 감성 분석</div>
+          </div>
+          <div class="step-status status-wait">대기</div>
+        </div>
+        <div class="pipe-step" data-idx="2">
+          <div class="step-icon-sm">📝</div>
+          <div class="step-text-sm">
+            <div class="step-title-sm">리포트 생성 에이전트</div>
+            <div class="step-sub-sm">인사이트 · 개선안 자동 작성</div>
+          </div>
+          <div class="step-status status-wait">대기</div>
+        </div>
+        <div class="pipe-step" data-idx="3">
+          <div class="step-icon-sm">📧</div>
+          <div class="step-text-sm">
+            <div class="step-title-sm">이메일 발송 에이전트</div>
+            <div class="step-sub-sm">원장님 메일 자동 전송</div>
+          </div>
+          <div class="step-status status-wait">대기</div>
+        </div>
+        <div class="pipe-step" data-idx="4">
+          <div class="step-icon-sm">✍️</div>
+          <div class="step-text-sm">
+            <div class="step-title-sm">블로그 SEO 에이전트</div>
+            <div class="step-sub-sm">키워드 기반 콘텐츠 자동 발행</div>
+          </div>
+          <div class="step-status status-wait">대기</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM / SOLUTION -->
+<section id="problem">
+  <div class="sec-label r">현실 인식</div>
+  <h2 class="sec-title r d1">병원 원장님이<br>매일 겪는 문제들</h2>
+  <p class="sec-desc r d2">대부분의 병원이 마케팅에 쓸 시간도, 인력도 부족합니다. 저는 그 문제를 AI 시스템으로 해결합니다.</p>
+  <div class="ps-wrap r d2">
+    <div class="ps-col">
+      <div class="ps-head bad"><span>❌</span><span class="ps-head-label">지금 병원의 현실</span></div>
+      <div class="ps-body">
+        <div class="ps-row"><span class="ico">⏰</span>블로그·SNS 콘텐츠 올릴 시간이 없다</div>
+        <div class="ps-row"><span class="ico">📋</span>네이버 플레이스 리뷰를 일일이 확인해야 한다</div>
+        <div class="ps-row"><span class="ico">🌙</span>야간·주말 환자 문의에 응대가 안 된다</div>
+        <div class="ps-row"><span class="ico">🔍</span>AI 검색에서 경쟁 병원에 밀린다</div>
+        <div class="ps-row"><span class="ico">📊</span>마케팅 성과를 데이터로 보기 어렵다</div>
+      </div>
+    </div>
+    <div class="ps-arrow-col">
+      <div class="ps-arrow">→</div>
+    </div>
+    <div class="ps-col sol">
+      <div class="ps-head good"><span>✅</span><span class="ps-head-label">제가 만들 변화</span></div>
+      <div class="ps-body">
+        <div class="ps-row"><span class="ico" style="color:var(--teal)">⚡</span>AI 파이프라인으로 콘텐츠 자동 생산·발행</div>
+        <div class="ps-row"><span class="ico" style="color:var(--teal)">📨</span>리뷰 자동 분석 후 월간 리포트 메일 자동 발송</div>
+        <div class="ps-row"><span class="ico" style="color:var(--teal)">💬</span>카카오 챗봇 자동응답 시나리오 구축</div>
+        <div class="ps-row"><span class="ico" style="color:var(--teal)">🎯</span>SEO + GEO 동시 최적화로 AI 검색 상위 노출</div>
+        <div class="ps-row"><span class="ico" style="color:var(--teal)">📈</span>데이터 기반 월간 마케팅 성과 대시보드</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-label r">실제 작업물</div>
+  <h2 class="sec-title r d1">직접 만들고,<br>직접 검증했습니다</h2>
+  <p class="sec-desc r d2">말이 아닌 결과물로 보여드립니다.</p>
+  <div class="proj-grid r d2">
+    <div class="proj-card span2">
+      <div>
+        <div class="proj-num">01</div>
+        <div class="proj-tag">자동화 시스템 개발</div>
+        <h3 class="proj-title">네이버 플레이스 리뷰<br>자동 수집 · 분석 · 리포트 발송</h3>
+        <p class="proj-desc">병원의 네이버 플레이스 리뷰를 자동 수집하고 AI가 긍정·부정 키워드를 분석해 인사이트를 도출합니다. 매월 자동으로 리포트를 생성해 원장님 이메일로 발송. 원장님이 따로 시간을 낼 필요가 없습니다.</p>
+        <div class="chips">
+          <span class="chip">Python</span>
+          <span class="chip">ChatGPT API</span>
+          <span class="chip">자동화 스크립트</span>
+          <span class="chip">이메일 자동 발송</span>
+          <span class="chip">키워드 감성 분석</span>
+        </div>
+      </div>
+      <div class="flow-diag">
+        <div class="flow-node highlight">
+          <div class="flow-node-ico">🔍</div>
+          <div class="flow-node-body">
+            <div class="flow-node-title">리뷰 수집 에이전트</div>
+            <div class="flow-node-sub">네이버 플레이스 전체 리뷰 자동 크롤링</div>
+          </div>
+        </div>
+        <div class="flow-conn">↓</div>
+        <div class="flow-node">
+          <div class="flow-node-ico">🤖</div>
+          <div class="flow-node-body">
+            <div class="flow-node-title">AI 분석 에이전트 (ChatGPT API)</div>
+            <div class="flow-node-sub">긍정·부정·개선점 자동 분류 · 키워드 추출</div>
+          </div>
+        </div>
+        <div class="flow-conn">↓</div>
+        <div class="flow-node">
+          <div class="flow-node-ico">📊</div>
+          <div class="flow-node-body">
+            <div class="flow-node-title">리포트 생성 에이전트</div>
+            <div class="flow-node-sub">경쟁 병원 비교 + 개선 방향 자동 작성</div>
+          </div>
+        </div>
+        <div class="flow-conn">↓</div>
+        <div class="flow-node highlight">
+          <div class="flow-node-ico">📧</div>
+          <div class="flow-node-body">
+            <div class="flow-node-title">이메일 발송 에이전트</div>
+            <div class="flow-node-sub">매월 1일 원장님 메일 자동 전송 완료</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-num">02</div>
+      <div class="proj-tag">콘텐츠 자동화</div>
+      <h3 class="proj-title">AI 콘텐츠 생산<br>자동화 파이프라인</h3>
+      <p class="proj-desc">ChatGPT · Grok · Claude · Nanobanana를 조합한 콘텐츠 생산 파이프라인. 카피 기획부터 비주얼 제작까지 AI로 혼자 완성하는 워크플로우를 직접 구축했습니다.</p>
+      <div class="chips">
+        <span class="chip">ChatGPT</span><span class="chip">Claude</span>
+        <span class="chip">Grok</span><span class="chip">Nanobanana</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-num">03</div>
+      <div class="proj-tag">SNS 채널 운영</div>
+      <h3 class="proj-title">@sun_daymag<br>직접 기획·운영</h3>
+      <p class="proj-desc">릴스 10편 이상 직접 제작. 알고리즘 기반 게시 최적화, 해시태그 전략, AI 비주얼과 직촬 콘텐츠 반응률 비교 실험 진행.</p>
+      <div class="chips">
+        <span class="chip">릴스 제작</span><span class="chip">캡컷</span>
+        <span class="chip">A/B 실험</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEDIFLOW 에이전트 시스템 -->
+<section class="mediflow-bg" id="mediflow">
+  <div class="sec-label r">개인 개발 서비스</div>
+  <h2 class="sec-title r d1">MediFlow<br><span style="color:var(--teal)">병원 전용 AX 플랫폼</span></h2>
+  <p class="sec-desc r d2">단발성 자동화를 넘어, 병원 마케팅 전 과정을 하나의 AI 에이전트 시스템으로 연결합니다. 현재 직접 기획·개발 진행 중.</p>
+
+  <div class="agent-theater r d2">
+    <div class="theater-bar">
+      <div class="t-dot r"></div>
+      <div class="t-dot y"></div>
+      <div class="t-dot g"></div>
+      <span class="theater-bar-title">MediFlow Agent System — v0.8.2 BETA</span>
+    </div>
+    <div class="theater-body">
+      <!-- 사이드바 — 에이전트 탭 -->
+      <div class="theater-sidebar">
+        <div class="sidebar-label">에이전트 목록</div>
+        <div class="agent-tab active" onclick="switchAgent(0)">
+          <div class="agent-tab-ico">⭐</div>
+          <div class="agent-tab-info">
+            <div class="agent-tab-name">리뷰 분석</div>
+            <div class="agent-tab-sub">Review Agent</div>
+          </div>
+        </div>
+        <div class="agent-tab" onclick="switchAgent(1)">
+          <div class="agent-tab-ico">✍️</div>
+          <div class="agent-tab-info">
+            <div class="agent-tab-name">콘텐츠 생성</div>
+            <div class="agent-tab-sub">Content Agent</div>
+          </div>
+        </div>
+        <div class="agent-tab" onclick="switchAgent(2)">
+          <div class="agent-tab-ico">📅</div>
+          <div class="agent-tab-info">
+            <div class="agent-tab-name">예약 자동화</div>
+            <div class="agent-tab-sub" style="color:var(--gold)">개발 진행 중</div>
+          </div>
+        </div>
+        <div class="agent-tab" onclick="switchAgent(3)">
+          <div class="agent-tab-ico">💬</div>
+          <div class="agent-tab-info">
+            <div class="agent-tab-name">챗봇 상담</div>
+            <div class="agent-tab-sub">Chat Agent</div>
+          </div>
+        </div>
+        <div class="agent-tab" onclick="switchAgent(4)">
+          <div class="agent-tab-ico">📈</div>
+          <div class="agent-tab-info">
+            <div class="agent-tab-name">성과 대시보드</div>
+            <div class="agent-tab-sub">Analytics Agent</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 메인 패널 -->
+      <div class="theater-main">
+
+        <!-- 0: 리뷰 분석 에이전트 -->
+        <div class="agent-panel active" id="panel-0">
+          <div style="margin-bottom:16px">
+            <div style="font-size:13px;font-weight:700;color:var(--white);margin-bottom:4px">⭐ Review Analysis Agent</div>
+            <div style="font-size:11px;color:var(--gray)">스킬: scrape_reviews · analyze_sentiment · generate_report · send_email</div>
+          </div>
+          <div class="terminal" id="log-0">
+            <div class="log-line"><span class="log-time">09:00:01</span><span class="log-agent">[ReviewAgent]</span><span class="log-action"> SKILL: scrape_reviews</span></div>
+            <div class="log-line"><span class="log-time">09:00:02</span><span class="log-info">  → 네이버 플레이스 연결 중...</span></div>
+            <div class="log-line"><span class="log-time">09:00:04</span><span class="log-result">  ✓ 리뷰 247건 수집 완료</span></div>
+            <div class="log-line"><span class="log-time">09:00:05</span><span class="log-agent">[ReviewAgent]</span><span class="log-action"> SKILL: analyze_sentiment</span></div>
+            <div class="log-line"><span class="log-time">09:00:06</span><span class="log-info">  → ChatGPT API 호출 중 (model: gpt-4.1)</span></div>
+            <div class="log-line"><span class="log-time">09:00:09</span><span class="log-result">  ✓ 긍정 키워드: [친절, 청결, 정확한 설명, 빠른 처리]</span></div>
+            <div class="log-line"><span class="log-time">09:00:09</span><span class="log-result">  ✓ 개선 키워드: [대기 시간, 주차 공간]</span></div>
+            <div class="log-line"><span class="log-time">09:00:10</span><span class="log-agent">[ReviewAgent]</span><span class="log-action"> SKILL: generate_report</span></div>
+            <div class="log-line"><span class="log-time">09:00:12</span><span class="log-result">  ✓ 월간 리포트 PDF 생성 완료</span></div>
+            <div class="log-line"><span class="log-time">09:00:12</span><span class="log-agent">[ReviewAgent]</span><span class="log-action"> SKILL: send_email</span></div>
+            <div class="log-line"><span class="log-time">09:00:13</span><span class="log-result">  ✓ 원장님 메일 발송 완료 → doctor@clinic.com</span></div>
+            <div class="log-line"><span class="log-time">09:00:13</span><span class="log-agent">[ReviewAgent]</span><span class="log-info"> 모든 스킬 실행 완료 — 다음 실행: 2025-02-01<span class="log-cursor"></span></span></div>
+          </div>
+          <div class="skill-grid">
+            <div class="skill-card">
+              <div class="skill-card-name">scrape_reviews</div>
+              <div class="skill-card-desc">네이버 플레이스 리뷰 자동 수집</div>
+              <div class="skill-card-status">✓ 완료</div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-name">analyze_sentiment</div>
+              <div class="skill-card-desc">GPT-4o 감성 분석 · 키워드 추출</div>
+              <div class="skill-card-status">✓ 완료</div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-name">generate_report</div>
+              <div class="skill-card-desc">인사이트 리포트 자동 생성</div>
+              <div class="skill-card-status">✓ 완료</div>
+            </div>
+          </div>
+          <div class="result-card">
+            <div class="result-label">이번 달 분석 결과</div>
+            <div class="result-stat-row">
+              <div class="r-stat"><div class="r-stat-n">247</div><div class="r-stat-l">수집된 리뷰</div></div>
+              <div class="r-stat"><div class="r-stat-n">4.8</div><div class="r-stat-l">평균 별점</div></div>
+              <div class="r-stat"><div class="r-stat-n">+23</div><div class="r-stat-l">전월 대비</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1: 콘텐츠 생성 -->
+        <div class="agent-panel" id="panel-1">
+          <div style="margin-bottom:16px">
+            <div style="font-size:13px;font-weight:700;color:var(--white);margin-bottom:4px">✍️ Content Generation Agent</div>
+            <div style="font-size:11px;color:var(--gray)">스킬: keyword_research · seo_optimize · write_blog · geo_optimize · publish</div>
+          </div>
+          <div class="terminal">
+            <div class="log-line"><span class="log-time">10:00:01</span><span class="log-agent">[ContentAgent]</span><span class="log-action"> SKILL: keyword_research</span></div>
+            <div class="log-line"><span class="log-time">10:00:02</span><span class="log-info">  → 안과 관련 검색량 분석 중...</span></div>
+            <div class="log-line"><span class="log-time">10:00:04</span><span class="log-result">  ✓ TOP 키워드: [강남 라식, 안과 백내장, 라섹 회복기간]</span></div>
+            <div class="log-line"><span class="log-time">10:00:05</span><span class="log-agent">[ContentAgent]</span><span class="log-action"> SKILL: seo_optimize</span></div>
+            <div class="log-line"><span class="log-time">10:00:06</span><span class="log-info">  → 제목/H태그/메타 구조 설계 중...</span></div>
+            <div class="log-line"><span class="log-time">10:00:07</span><span class="log-result">  ✓ SEO 구조 설계 완료 (예상 노출 점수: 87/100)</span></div>
+            <div class="log-line"><span class="log-time">10:00:08</span><span class="log-agent">[ContentAgent]</span><span class="log-action"> SKILL: write_blog</span></div>
+            <div class="log-line"><span class="log-time">10:00:11</span><span class="log-result">  ✓ 블로그 초안 작성 완료 (1,800자)</span></div>
+            <div class="log-line"><span class="log-time">10:00:12</span><span class="log-agent">[ContentAgent]</span><span class="log-action"> SKILL: geo_optimize</span></div>
+            <div class="log-line"><span class="log-time">10:00:13</span><span class="log-info">  → AI 검색엔진 인용 최적화 구조 삽입 중...</span></div>
+            <div class="log-line"><span class="log-time">10:00:14</span><span class="log-result">  ✓ GEO 최적화 완료 — ChatGPT/Perplexity 인용 가능 구조</span></div>
+            <div class="log-line"><span class="log-time">10:00:15</span><span class="log-agent">[ContentAgent]</span><span class="log-action"> SKILL: publish</span></div>
+            <div class="log-line"><span class="log-time">10:00:16</span><span class="log-result">  ✓ 네이버 블로그 자동 발행 완료<span class="log-cursor"></span></span></div>
+          </div>
+          <div class="result-card">
+            <div class="result-label">이번 달 콘텐츠 성과</div>
+            <div class="result-stat-row">
+              <div class="r-stat"><div class="r-stat-n">12</div><div class="r-stat-l">발행 포스팅</div></div>
+              <div class="r-stat"><div class="r-stat-n">3.4K</div><div class="r-stat-l">총 조회수</div></div>
+              <div class="r-stat"><div class="r-stat-n">+61%</div><div class="r-stat-l">전월 대비</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2: 예약 자동화 -->
+        <div class="agent-panel" id="panel-2">
+          <div style="margin-bottom:16px;display:flex;align-items:center;gap:12px;">
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--white);margin-bottom:4px">📅 Booking Automation Agent</div>
+              <div style="font-size:11px;color:var(--gray)">스킬: receive_inquiry · check_calendar · confirm_booking · send_reminder</div>
+            </div>
+            <div style="margin-left:auto;background:rgba(232,164,68,0.1);border:1px solid rgba(232,164,68,0.3);color:var(--gold);font-size:10px;font-weight:700;padding:4px 12px;border-radius:100px;letter-spacing:1.5px;white-space:nowrap;">개발 진행 중</div>
+          </div>
+          <div class="terminal">
+            <div class="log-line"><span class="log-time">22:15:03</span><span class="log-agent">[BookingAgent]</span><span class="log-action"> SKILL: receive_inquiry</span></div>
+            <div class="log-line"><span class="log-time">22:15:03</span><span class="log-info">  → 야간 카카오 문의 감지: "라식 수술 상담 원해요"</span></div>
+            <div class="log-line"><span class="log-time">22:15:04</span><span class="log-agent">[BookingAgent]</span><span class="log-action"> SKILL: check_calendar</span></div>
+            <div class="log-line"><span class="log-time">22:15:05</span><span class="log-error">  ✗ ERROR: 병원 자체 예약 시스템 API 접근 권한 없음</span></div>
+            <div class="log-line"><span class="log-time">22:15:05</span><span class="log-info">  → 강남언니·바비톡 공식 외부 API 미공개 — 연동 불가</span></div>
+            <div class="log-line"><span class="log-time">22:15:06</span><span class="log-agent">[BookingAgent]</span><span class="log-action"> FALLBACK: manual_slot_query</span></div>
+            <div class="log-line"><span class="log-time">22:15:08</span><span class="log-error">  ✗ ERROR: 카카오 예약 Webhook 인증 실패 (재시도 중...)</span></div>
+            <div class="log-line"><span class="log-time">22:15:10</span><span class="log-info">  → 현재 해결 방안 탐색 중: 자체 예약 폼 + 캘린더 연동 방식 검토</span></div>
+            <div class="log-line"><span class="log-time">22:15:11</span><span class="log-agent">[BookingAgent]</span><span class="log-info"> STATUS: 핵심 기능 설계 완료 — 외부 플랫폼 API 이슈 해결 중<span class="log-cursor"></span></span></div>
+          </div>
+          <div style="background:rgba(232,164,68,0.06);border:1px solid rgba(232,164,68,0.2);border-left:3px solid var(--gold);border-radius:10px;padding:16px 18px;">
+            <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">현재 미해결 이슈</div>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <div style="font-size:12px;color:var(--gray);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);flex-shrink:0">·</span>강남언니·바비톡 등 주요 플랫폼의 외부 API 미공개로 직접 연동 불가</div>
+              <div style="font-size:12px;color:var(--gray);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);flex-shrink:0">·</span>병원별 자체 예약 시스템이 달라 범용 연동 로직 설계 어려움</div>
+              <div style="font-size:12px;color:var(--gray);display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--gold);flex-shrink:0">·</span>자체 예약 폼 + 구글 캘린더 연동 방식으로 우회 해결 검토 중</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3: 챗봇 상담 -->
+        <div class="agent-panel" id="panel-3">
+          <div style="margin-bottom:16px">
+            <div style="font-size:13px;font-weight:700;color:var(--white);margin-bottom:4px">💬 Chat Consultation Agent</div>
+            <div style="font-size:11px;color:var(--gray)">스킬: parse_intent · retrieve_faq · generate_response · escalate_if_needed</div>
+          </div>
+          <div class="terminal">
+            <div class="log-line"><span class="log-time">14:22:11</span><span class="log-agent">[ChatAgent]</span><span class="log-action"> SKILL: parse_intent</span></div>
+            <div class="log-line"><span class="log-time">14:22:11</span><span class="log-info">  → 입력: "라식이랑 라섹 차이가 뭔가요?"</span></div>
+            <div class="log-line"><span class="log-time">14:22:12</span><span class="log-result">  ✓ 인텐트 분류: PROCEDURE_COMPARISON (라식 vs 라섹)</span></div>
+            <div class="log-line"><span class="log-time">14:22:12</span><span class="log-agent">[ChatAgent]</span><span class="log-action"> SKILL: retrieve_faq</span></div>
+            <div class="log-line"><span class="log-time">14:22:13</span><span class="log-result">  ✓ 관련 FAQ 3건 검색 완료</span></div>
+            <div class="log-line"><span class="log-time">14:22:13</span><span class="log-agent">[ChatAgent]</span><span class="log-action"> SKILL: generate_response</span></div>
+            <div class="log-line"><span class="log-time">14:22:14</span><span class="log-result">  ✓ 맞춤형 답변 생성 완료 (신뢰도 점수: 96%)</span></div>
+            <div class="log-line"><span class="log-time">14:22:14</span><span class="log-agent">[ChatAgent]</span><span class="log-action"> SKILL: escalate_if_needed</span></div>
+            <div class="log-line"><span class="log-time">14:22:14</span><span class="log-info">  → 자동 응대 가능 — 에스컬레이션 불필요<span class="log-cursor"></span></span></div>
+          </div>
+          <div class="result-card">
+            <div class="result-label">챗봇 운영 현황</div>
+            <div class="result-stat-row">
+              <div class="r-stat"><div class="r-stat-n">89%</div><div class="r-stat-l">자동 응대율</div></div>
+              <div class="r-stat"><div class="r-stat-n">1.2s</div><div class="r-stat-l">평균 응답 속도</div></div>
+              <div class="r-stat"><div class="r-stat-n">24/7</div><div class="r-stat-l">운영 시간</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4: 성과 대시보드 -->
+        <div class="agent-panel" id="panel-4">
+          <div style="margin-bottom:16px">
+            <div style="font-size:13px;font-weight:700;color:var(--white);margin-bottom:4px">📈 Analytics Dashboard Agent</div>
+            <div style="font-size:11px;color:var(--gray)">스킬: collect_metrics · benchmark_competitors · generate_insight · report</div>
+          </div>
+          <div class="terminal">
+            <div class="log-line"><span class="log-time">08:00:00</span><span class="log-agent">[AnalyticsAgent]</span><span class="log-action"> SKILL: collect_metrics</span></div>
+            <div class="log-line"><span class="log-time">08:00:01</span><span class="log-info">  → 네이버 플레이스, 블로그, 카카오 채널 데이터 수집 중...</span></div>
+            <div class="log-line"><span class="log-time">08:00:05</span><span class="log-result">  ✓ 전채널 데이터 통합 완료</span></div>
+            <div class="log-line"><span class="log-time">08:00:06</span><span class="log-agent">[AnalyticsAgent]</span><span class="log-action"> SKILL: benchmark_competitors</span></div>
+            <div class="log-line"><span class="log-time">08:00:08</span><span class="log-result">  ✓ 경쟁 안과 5곳 비교 분석 완료</span></div>
+            <div class="log-line"><span class="log-time">08:00:09</span><span class="log-agent">[AnalyticsAgent]</span><span class="log-action"> SKILL: generate_insight</span></div>
+            <div class="log-line"><span class="log-time">08:00:11</span><span class="log-result">  ✓ 핵심 인사이트 3가지 도출 완료</span></div>
+            <div class="log-line"><span class="log-time">08:00:12</span><span class="log-agent">[AnalyticsAgent]</span><span class="log-action"> SKILL: report</span></div>
+            <div class="log-line"><span class="log-time">08:00:13</span><span class="log-result">  ✓ 월간 성과 리포트 원장님 메일 발송 완료<span class="log-cursor"></span></span></div>
+          </div>
+          <div class="result-card">
+            <div class="result-label">통합 성과 요약</div>
+            <div class="result-stat-row">
+              <div class="r-stat"><div class="r-stat-n">+41%</div><div class="r-stat-l">온라인 노출</div></div>
+              <div class="r-stat"><div class="r-stat-n">+28%</div><div class="r-stat-l">신규 문의</div></div>
+              <div class="r-stat"><div class="r-stat-n">4.9</div><div class="r-stat-l">평균 별점</div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEO / GEO -->
+<section id="seo">
+  <div class="sec-label r">검색 전략</div>
+  <h2 class="sec-title r d1">SEO를 넘어<br>GEO까지</h2>
+  <p class="sec-desc r d2">검색의 패러다임이 바뀌고 있습니다. 네이버를 넘어 ChatGPT·Perplexity가 병원을 추천하는 시대 — 지금 선점해야 합니다.</p>
+  <div class="seo-row r d2">
+    <div class="seo-card">
+      <div class="seo-ico">📝</div>
+      <div class="seo-badge badge-now">즉시 적용</div>
+      <div class="seo-title">블로그 SEO 자동화</div>
+      <div class="seo-desc">키워드 선정부터 구조 설계, 발행까지 SEO 최적화된 콘텐츠를 AI 파이프라인으로 자동 생산. "강남 라식", "안과 백내장" 검색 상위 노출을 목표로 설계합니다.</div>
+    </div>
+    <div class="seo-card">
+      <div class="seo-ico">🤖</div>
+      <div class="seo-badge badge-next">차세대 전략</div>
+      <div class="seo-title">GEO 최적화</div>
+      <div class="seo-desc">ChatGPT, Perplexity 등 AI 검색이 병원을 추천할 때 가장 먼저 인용되도록 콘텐츠 구조와 데이터를 설계. 경쟁 병원보다 한발 앞선 포지셔닝.</div>
+    </div>
+    <div class="seo-card">
+      <div class="seo-ico">📊</div>
+      <div class="seo-badge badge-now">즉시 적용</div>
+      <div class="seo-title">통합 성과 추적</div>
+      <div class="seo-desc">블로그 조회수, 플레이스 순위, 리뷰 증감, 유입 채널을 통합해 월간 마케팅 성과를 데이터로 보여드립니다.</div>
+    </div>
+  </div>
+  <div class="geo-highlight r d3">
+    <div class="geo-ico">💡</div>
+    <div>
+      <div class="geo-q">"강남 라식 잘하는 안과 추천해줘" — ChatGPT에게 물었을 때</div>
+      <div class="geo-a">현재 GEO 최적화를 제대로 세팅한 병원은 국내에 거의 없습니다. AI 검색이 일상화되기 전인 지금이 선점 타이밍입니다. SEO와 GEO를 동시에 구축한 병원이 앞으로 AI 검색에서 압도적으로 유리한 위치를 점하게 됩니다. 저는 그 세팅을 즉시 구축할 수 있습니다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ME -->
+<section>
+  <div class="sec-label r">핵심 강점</div>
+  <h2 class="sec-title r d1">다른 지원자와<br>다른 이유</h2>
+  <div class="str-grid r d2">
+    <div class="str-card">
+      <div class="str-num">01</div>
+      <div class="str-title">병원을 이해하는 AI 실무자</div>
+      <div class="str-desc">AI는 알지만 병원을 모르는 사람, 병원은 알지만 AI를 모르는 사람 — 저는 둘 다입니다. 개인병원 마케팅 채널 구조를 공부하고 직접 분석한 경험 위에 AI를 얹습니다.</div>
+    </div>
+    <div class="str-card">
+      <div class="str-num">02</div>
+      <div class="str-title">기획부터 실행까지 혼자</div>
+      <div class="str-desc">개인병원은 팀이 작습니다. 기획·제작·분석을 혼자 하는 1인이 필요해요. @sun_daymag 운영, 브랜드 외주, 자동화 시스템 개발 — 모두 혼자 해왔습니다.</div>
+    </div>
+    <div class="str-card">
+      <div class="str-num">03</div>
+      <div class="str-title">시스템을 만드는 사람</div>
+      <div class="str-desc">AI 툴을 쓰는 것과 AI 시스템을 만드는 것은 다릅니다. 리뷰 자동화 시스템, 콘텐츠 파이프라인, 메디플로우 — 저는 직접 설계하고 구현합니다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing" id="closing">
+  <div class="closing-orb"></div>
+  <p class="closing-q r">
+    "원장님이 <span>진료에만 집중</span>하실 수 있도록,<br>
+    AI로 마케팅 전체를 설계하고<br>
+    실행하는 사람이 되겠습니다."
+  </p>
+  <p class="closing-sub r d1">조예도 &nbsp;·&nbsp; 병원 AI 마케팅 전문가</p>
+  <div class="contact-row r d2">
+    <span class="contact-a">📧 yesdo99@naver.com</span>
+    <span class="contact-a">📱 010-9522-1946</span>
+    <span class="contact-a">📷 @sun_daymag</span>
+  </div>
+
+</section>
+
+<script>
+// ── 에이전트 탭 전환
+function switchAgent(idx){
+  document.querySelectorAll('.agent-tab').forEach((t,i)=>{
+    t.classList.toggle('active',i===idx)
+  })
+  document.querySelectorAll('.agent-panel').forEach((p,i)=>{
+    p.classList.toggle('active',i===idx)
+  })
+}
+
+// ── 히어로 파이프라인 애니메이션
+const steps=document.querySelectorAll('#heroSteps .pipe-step')
+const statuses=['status-wait','status-running','status-done']
+const labels=['대기','실행 중','완료']
+let cur=0
+
+function animatePipe(){
+  steps.forEach((s,i)=>{
+    const st=s.querySelector('.step-status')
+    st.className='step-status'
+    if(i<cur){
+      st.classList.add('status-done')
+      st.textContent='완료'
+    } else if(i===cur){
+      st.classList.add('status-running')
+      st.textContent='실행 중'
+      s.classList.add('active')
+    } else {
+      st.classList.add('status-wait')
+      st.textContent='대기'
+      s.classList.remove('active')
+    }
+  })
+  // 이전 단계 active 해제
+  steps.forEach((s,i)=>{
+    if(i!==cur) s.classList.remove('active')
+    if(i===cur) s.classList.add('active')
+  })
+}
+
+function nextStep(){
+  animatePipe()
+  cur++
+  if(cur>steps.length){
+    // 리셋
+    cur=0
+    steps.forEach(s=>{
+      s.classList.remove('active')
+      const st=s.querySelector('.step-status')
+      st.className='step-status status-wait'
+      st.textContent='대기'
+    })
+    setTimeout(nextStep,1500)
+  } else {
+    const delay=cur<steps.length?2200:1800
+    setTimeout(nextStep,delay)
+  }
+}
+setTimeout(nextStep,800)
+
+// ── 스크롤 reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('v')})
+},{threshold:0.1})
+document.querySelectorAll('.r').forEach(el=>obs.observe(el))
+</script>
+</body>
+</html>
